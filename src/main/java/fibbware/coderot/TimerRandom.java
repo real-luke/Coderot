@@ -30,7 +30,7 @@ public class TimerRandom implements IRandomOffsetAlgorithm {
     public static long period;
 
     public static void Init() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("coderot_timer_range").then(Commands.argument("min", DoubleArgumentType.doubleArg()).then(Commands.argument("max", DoubleArgumentType.doubleArg()).executes(context -> {
                 min = DoubleArgumentType.getDouble(context, "min");
                 max = DoubleArgumentType.getDouble(context, "max");

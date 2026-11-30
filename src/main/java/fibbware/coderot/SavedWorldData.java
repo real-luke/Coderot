@@ -2,10 +2,8 @@ package fibbware.coderot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 public class SavedWorldData extends SavedData {
 
@@ -54,14 +52,13 @@ public class SavedWorldData extends SavedData {
             ).apply(instance, SavedWorldData::new)
     );
 
-    public static final SavedDataType<SavedWorldData> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath(Coderot.MOD_ID, "coderot_data"),
+    public static final SavedData.Factory<SavedWorldData> TYPE = new SavedData.Factory<>(
             SavedWorldData::new,
             CODEC,
             null
     );
 
     public static SavedWorldData GetSavedWorldData(MinecraftServer server) {
-        return server.getDataStorage().computeIfAbsent(TYPE);
+        return server.overworld().getDataStorage().computeIfAbsent(TYPE, "coderot_data");
     }
 }
