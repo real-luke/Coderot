@@ -34,12 +34,4 @@ public class MathModifier {
     public static float fmul(float a, float b) { return (float) MathModifier.dmul(a, b); }
     public static float fdiv(float a, float b) { return (float) MathModifier.ddiv(a, b); }
     public static float frem(float a, float b) { return (float) MathModifier.drem(a, b); }
-
-    public static void stupid_unused_warning_hack() {
-        float _ = fadd(0, 0);
-        float _ = fsub(0, 0);
-        float _ = fmul(0, 0);
-        float _ = fdiv(0, 0);
-        float _ = frem(0, 0);
-    }
 }

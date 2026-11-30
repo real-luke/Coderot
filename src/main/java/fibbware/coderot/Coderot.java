@@ -19,8 +19,6 @@ public class Coderot implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        MathModifier.stupid_unused_warning_hack();
-
         TimerRandom.Init();
         DistanceRandom.Init();
 
@@ -55,7 +53,7 @@ public class Coderot implements ModInitializer {
             MathModifier.randomOffsetAlgoritm = null;
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("coderot_get_mode").executes(context -> {
                 MinecraftServer server = context.getSource().getServer();
                 String modeString = SavedWorldData.GetSavedWorldData(server).corruptorMode;

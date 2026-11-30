@@ -16,7 +16,7 @@ public class DistanceRandom implements IRandomOffsetAlgorithm {
     static double mult = 1; // TODO: should be thread local and change based on chunk coords
 
     public static void Init() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("coderot_distance_scale").then(Commands.argument("scale", DoubleArgumentType.doubleArg()).executes(context -> {
                 scale = DoubleArgumentType.getDouble(context, "scale");
                 SaveDataFromCommand(context);

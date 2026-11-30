@@ -26,7 +26,6 @@ public class CustomMixinTransformer implements IMixinTransformer{
     @Override public boolean computeFramesForClass(MixinEnvironment environment, String name, ClassNode classNode) { return base.computeFramesForClass(environment, name, classNode); }
     @Override public byte[] transformClass(MixinEnvironment environment, String name, byte[] classBytes) { return base.transformClass(environment, name, classBytes); }
     @Override public boolean transformClass(MixinEnvironment environment, String name, ClassNode classNode) { return base.transformClass(environment, name, classNode); }
-    @Override public boolean couldTransformClass(MixinEnvironment environment, String name) { return base.couldTransformClass(environment, name); }
     @Override public byte[] generateClass(MixinEnvironment environment, String name) { return base.generateClass(environment, name); }
     @Override public boolean generateClass(MixinEnvironment environment, String name, ClassNode classNode) { return base.generateClass(environment, name, classNode); }
     @Override public IExtensionRegistry getExtensions() { return base.getExtensions(); }
