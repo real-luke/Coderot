@@ -1,7 +1,7 @@
 package fibbware.coderot;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -38,25 +38,28 @@ public class SavedWorldData extends SavedData {
         this.distance_scale = distance_scale;
     }
 
-    public static final Codec<SavedWorldData> CODEC = RecordCodecBuilder.create(instance ->
-            instance.group(
-                    Codec.STRING.fieldOf("corruptor_mode").forGetter(sd -> sd.corruptorMode),
+    public static final SavedData.Factory<SavedWorldData> TYPE =
+            new SavedData.Factory<>(SavedWorldData::new, SavedWorldData::load, null);
 
-                    // timer mode
-                    Codec.DOUBLE.fieldOf("timer_min").forGetter(sd -> sd.timer_min),
-                    Codec.DOUBLE.fieldOf("timer_max").forGetter(sd -> sd.timer_max),
-                    Codec.LONG.fieldOf("timer_period").forGetter(sd -> sd.timer_period),
+    private static SavedWorldData load(CompoundTag tag, HolderLookup.Provider registries) {
+        SavedWorldData data = new SavedWorldData();
+        if (tag.contains("corruptor_mode")) data.corruptorMode = tag.getString("corruptor_mode");
+        if (tag.contains("timer_min")) data.timer_min = tag.getDouble("timer_min");
+        if (tag.contains("timer_max")) data.timer_max = tag.getDouble("timer_max");
+        if (tag.contains("timer_period")) data.timer_period = tag.getLong("timer_period");
+        if (tag.contains("distance_scale")) data.distance_scale = tag.getDouble("distance_scale");
+        return data;
+    }
 
-                    // distance mode
-                    Codec.DOUBLE.fieldOf("distance_scale").forGetter(sd -> sd.distance_scale)
-            ).apply(instance, SavedWorldData::new)
-    );
-
-    public static final SavedData.Factory<SavedWorldData> TYPE = new SavedData.Factory<>(
-            SavedWorldData::new,
-            CODEC,
-            null
-    );
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.putString("corruptor_mode", corruptorMode);
+        tag.putDouble("timer_min", timer_min);
+        tag.putDouble("timer_max", timer_max);
+        tag.putLong("timer_period", timer_period);
+        tag.putDouble("distance_scale", distance_scale);
+        return tag;
+    }
 
     public static SavedWorldData GetSavedWorldData(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(TYPE, "coderot_data");
